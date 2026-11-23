@@ -10,7 +10,7 @@ Customer-facing Click Clack documentation, hosted on Mintlify. The site exists s
 
 ## Audience
 
-Ideal customer: writers who need proof — people who will be asked by a publisher, an editor, or a platform what AI contributed. Secondary reader: that publisher/editor/platform, following [Check a receipt](/check-a-receipt) with no login.
+Ideal customer: authors, students, and anyone else who needs to show how their writing took shape — especially when a publisher, editor, teacher, or platform asks what AI contributed. Secondary reader: anyone checking the receipt, following [Check a receipt](/check-a-receipt) with no login.
 
 ## Terminology
 
