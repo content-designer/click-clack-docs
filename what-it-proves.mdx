@@ -1,19 +1,19 @@
 ---
 title: "What a receipt proves"
-description: "A valid export is internally consistent, signed, and bound to the included manuscript. It is not operator-independent non-repudiation, and it is not a detector."
+description: "A passing check verifies file integrity. It does not establish who issued the receipt, who wrote the text, or when it was signed."
 ---
 
-Say what the file proved. Do not upgrade the claim because the news is good.
+The browser checker and the offline checker verify file integrity. They check the signatures against the keys in the file and match the signed record to the included manuscript.
 
-## When `click-clack-verify` exits 0
+## What the file integrity check verifies
 
-The current v3 format proves that the export is:
+The current v3 format lets the checker verify that:
 
-- internally consistent
-- signed
-- bound to the included manuscript
+- the history is internally consistent
+- the signatures match the keys included in the file
+- the signed checkpoint is bound to the included manuscript
 
-It additionally binds:
+The signed record also binds:
 
 - every new Figment proposal to its exact admitted model and original source passage
 - every accepted contribution to a workspace-scoped deciding-writer identifier
@@ -24,11 +24,14 @@ Legacy v2 exports remain readable. They are never backfilled with evidence that 
 ## What it does not prove
 
 <AccordionGroup>
-  <Accordion title="It is not operator-independent non-repudiation">
-    The summary field `operatorIndependentNonRepudiation` is always `false`. A valid signature is tamper evidence from Click Clack’s server. It does not prove that a party other than the operator produced the record, and it does not prove a key the writer alone holds.
+  <Accordion title="Who issued the receipt or wrote the text">
+    A valid signature matches a key. It does not tell you who controls that key. The browser checker does not verify who issued the receipt. The offline checker can [match a workspace signing key](/check-a-receipt#pin-a-workspace-fingerprint) if you already got its fingerprint from a source you trust. Neither check establishes who wrote the text or used the editor. The summary field `operatorIndependentNonRepudiation` is always `false`.
+  </Accordion>
+  <Accordion title="When it was signed">
+    The ordinary check does not independently verify the dates in the receipt. If you independently verify the [optional timestamp evidence](/timestamps), you can establish that the signed checkpoint existed by a certain time.
   </Accordion>
   <Accordion title="A paste is a paste">
-    A paste record proves the paste action only. It does not prove authorship, whether AI was involved, or where the text originated.
+    A paste record reports that text arrived by paste. It does not prove authorship, whether AI was involved, or where the text originated.
   </Accordion>
   <Accordion title="It is not a complete writing history">
     Native paste recording is automatic, but shared editing can leave a paste event missing. An absent paste row does not prove that nothing was pasted. Automation flags record suspected automation, not who wrote the text. A receipt without a flag proves nothing about automation.
@@ -56,4 +59,4 @@ Comparing a later export with a receipt you retained can prove that the history 
 
 ## Figments, not “the AI”
 
-In customer-facing language a collaborator is a **Figment**, with a name and a job. Do not collapse the roster into a generic “the AI”. The receipt names who proposed what.
+In customer-facing language a collaborator is a **Figment**, with a name and a job. Do not collapse the roster into a generic “the AI”. The receipt lists the Figment names recorded for proposals.
