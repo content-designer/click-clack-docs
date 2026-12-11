@@ -1,15 +1,15 @@
 ---
 title: "Check a receipt"
-description: "Verify a Click Clack signed history on your own machine. You do not need the app, an account, or a network connection for the ordinary check."
+description: "Check a writing receipt’s file integrity without a Click Clack account."
 ---
 
-You were handed a JSON file — a Click Clack **signed history**. This page is how you check it without asking Click Clack to vouch for itself.
+Open the JSON file in the [browser checker](https://clickclack.studio/check-a-receipt) or check it offline with the command below. Both check the signatures against the keys in the file. They also check that the receipt’s signature covers the included manuscript.
 
-You need [Node.js 22](https://nodejs.org/) or newer. The checker never contacts Click Clack.
+A passing check does not confirm who issued the receipt, who wrote the text, or when it was signed. It also does not verify that the activity shown happened. See [what a receipt proves](/what-it-proves).
 
 ## Install the checker
 
-The independent checker is Apache-2.0. It is a small program, not the writing studio.
+The offline checker is Apache-2.0. It requires [Node.js 22](https://nodejs.org/) or newer.
 
 ```bash
 npm install --global @click-clack/provenance-verifier
@@ -27,7 +27,7 @@ Replace `export.json` with the file you were given.
 
 <Steps>
   <Step title="Read the exit status">
-    `0` means the proof is valid. `1` means the proof failed. `2` means the file could not be read as a Click Clack export.
+    `0` means the file passed the requested checks. `1` means a check failed. `2` means the file could not be read in a supported receipt format or the command could not run.
   </Step>
   <Step title="Read the JSON line">
     A valid run prints a summary object. `valid` is `true`. `operatorIndependentNonRepudiation` is always `false` — that field is not a score, it is a limit.
@@ -49,11 +49,13 @@ A valid continuation still has exit status `0`. The summary then includes `conti
 
 ## Pin a workspace fingerprint
 
-If you already know the workspace fingerprint from a receipt you accepted, refuse a file that does not match:
+To confirm the workspace signing key, use its fingerprint from a source you trust outside the file you are checking. The command fails if the signing key does not match:
 
 ```bash
 click-clack-verify export.json --expect-workspace-fingerprint <64-lowercase-hex-characters>
 ```
+
+A fingerprint from an earlier receipt can confirm that both receipts use the same key. It does not identify who controls that key unless you confirmed its owner separately.
 
 ## Machine-readable output
 
